@@ -1,0 +1,21 @@
+.title-box {
+  background-color: #2fa8c6;
+}
+
+thead {
+  background-color: #ffffff;
+}
+
+a {
+  text-decoration: none;
+  color: #0d6efd;
+  cursor: pointer;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+.card {
+  border: 1px solid #ddd;
+}

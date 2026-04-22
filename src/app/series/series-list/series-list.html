@@ -1,0 +1,49 @@
+<div class="container mt-4">
+  <div class="title-box p-2 mb-3">
+    <h1 class="m-0 text-white">TV Series</h1>
+  </div>
+
+  <div class="row">
+    <div class="col-md-8">
+      <table class="table table-striped">
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Name</th>
+            <th>Channel</th>
+            <th>Seasons</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (serie of series; track serie.id) {
+            <tr>
+              <td>{{ serie.id }}</td>
+              <td>
+                <a href="javascript:void(0)" (click)="selectSerie(serie)">
+                  {{ serie.name }}
+                </a>
+              </td>
+              <td>{{ serie.channel }}</td>
+              <td>{{ serie.seasons }}</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+
+      <p><strong>Seasons average:</strong> {{ averageSeasons }}</p>
+    </div>
+
+    <div class="col-md-4">
+      @if (selectedSerie) {
+        <div class="card">
+          <img [src]="selectedSerie.poster" class="card-img-top" [alt]="selectedSerie.name">
+          <div class="card-body">
+            <h5 class="card-title">{{ selectedSerie.name }}</h5>
+            <p class="card-text">{{ selectedSerie.description }}</p>
+            <a [href]="selectedSerie.webpage" target="_blank">{{ selectedSerie.webpage }}</a>
+          </div>
+        </div>
+      }
+    </div>
+  </div>
+</div>
